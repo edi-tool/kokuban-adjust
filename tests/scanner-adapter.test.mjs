@@ -57,6 +57,8 @@ test('本体は ML 検出器（CDN からモデルを読む）を使わず、画
   const app = read('js/app.js');
   assert.doesNotMatch(app, /detectBoard\([^)]*["']ml["']/);
   for (const f of ['js/app.js', 'js/image-loader.js', 'js/scanner-adapter.js']) {
-    assert.doesNotMatch(read(f), /\bfetch\(|sendBeacon|XMLHttpRequest|WebSocket|https?:\/\//, f);
+    // The license header identifies the project with a URL.
+    const source = read(f).replace(/^\/\*\nSPDX-License-Identifier:[^*]*?\*\//, '');
+    assert.doesNotMatch(source, /\bfetch\(|sendBeacon|XMLHttpRequest|WebSocket|https?:\/\//, f);
   }
 });
