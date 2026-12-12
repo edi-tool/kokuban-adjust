@@ -668,6 +668,20 @@ footer a[href="https://edi-tool.github.io/"] { display: inline-flex; align-items
 .et-about li { margin: 0.125rem 0; }
 .et-about dt { font-weight: 700; margin-top: 0.75rem; color: var(--text); }
 .et-about dd { margin: 0.125rem 0 0; }
+
+        .skip-link {
+          position: fixed;
+          z-index: 1000;
+          inset-block-start: .75rem;
+          inset-inline-start: .75rem;
+          padding: .65rem .9rem;
+          border-radius: .5rem;
+          background: var(--surface, var(--panel-bg, Canvas));
+          color: var(--accent-ink, var(--accent-text, LinkText));
+        }
+        .skip-link:not(:focus) { clip-path: inset(50%); }
+        .skip-link:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 2px; }
+        @media print { .skip-link { display: none; } }
     </style>
     <script type="application/ld+json">
       {
@@ -720,6 +734,7 @@ footer a[href="https://edi-tool.github.io/"] { display: inline-flex; align-items
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">写真補正へ移動</a>
   <nav class="et-bar" aria-label="現在地">
     <div class="et-bar-inner">
       <a class="et-home" href="https://edi-tool.github.io/"><span class="et-mark" aria-hidden="true"></span>edi-tool</a>
@@ -727,7 +742,7 @@ footer a[href="https://edi-tool.github.io/"] { display: inline-flex; align-items
       <span class="et-current" aria-current="page">黒板補正さん</span>
     </div>
   </nav>
-    <div class="container">
+    <main class="container" id="main-content" tabindex="-1">
       <h1>黒板補正さん</h1>
       <span class="subtitle"
         >斜めに撮った黒板を、まっすぐに。<br />黒板・ホワイトボードの写真を、正面から撮ったように補正します。元写真の高解像度を生かしたまま保存できます。</span
@@ -924,7 +939,7 @@ footer a[href="https://edi-tool.github.io/"] { display: inline-flex; align-items
           を有効にしてください。
         </p>
       </noscript>
-    </div>
+    </main>
 
     <details class="et-about">
         <summary>使い方・よくある質問<span class="et-i et-i-chevron-down" aria-hidden="true"></span></summary>
