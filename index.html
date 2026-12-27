@@ -50,15 +50,18 @@ Applies to original code; third-party materials and separately licensed content 
     <meta name="twitter:card" content="summary_large_image" />
 
     <style>
-      /* ===== 共通デザイントークン（edi-tool 全ツール共通。正本: edi-tool/.github の DESIGN.md） ===== */
+      /* ===== 共通デザイン仕様（Apple HIG主軸）: 余白は4pxスケール、文字は11/13/15/17/20/28、
+         角丸は8/12/16/20、タップ領域は44px以上。ライト/ダークは自動追従のみ（切替ボタンなし） ===== */
       :root {
         --bg: #f5f5f7;
         --surface: #fff;
-        --surface-2: #f0f0f3;
+        --surface-muted: #f0f0f3;
+        --surface-2: var(--surface-muted);
         --border: #e5e5ea;
         --control-border: #8a8a93; /* 入力欄・ボタンの輪郭（白地 3.42:1・背景上 3.14:1） */
         --text: #0a0a0a;
-        --text-sub: #52525b; /* 白地 7.73:1・背景上 7.10:1 */
+        --muted: #52525b; /* 白地 7.73:1・背景上 7.10:1 */
+        --text-sub: var(--muted);
         --accent: #ff6a00;
         --accent-dark: #e85f00;
         --accent-soft: #f0f0f3;
@@ -75,11 +78,11 @@ Applies to original code; third-party materials and separately licensed content 
         :root {
           --bg: #0b0b0c;
           --surface: #161618;
-          --surface-2: #222225;
+          --surface-muted: #222225;
           --border: #2a2a2e;
           --control-border: #71717a;
           --text: #f4f4f5;
-          --text-sub: #a1a1aa;
+          --muted: #a1a1aa; /* 面上7.05:1・淡色上6.19:1 */
           --accent-soft: #222225;
           --accent-line: #5a3216;
           --accent-text: #ff8a3d;
@@ -90,7 +93,7 @@ Applies to original code; third-party materials and separately licensed content 
         }
       }
       :focus-visible {
-        outline: 3px solid var(--focus);
+        outline: 2px solid var(--focus);
         outline-offset: 2px;
       }
       @media (prefers-reduced-motion: reduce) {
@@ -115,6 +118,7 @@ Applies to original code; third-party materials and separately licensed content 
           sans-serif;
         background-color: var(--bg);
         color: var(--text);
+        font-size: 15px;
         line-height: 1.5;
         letter-spacing: -0.4px;
         font-feature-settings: "liga";
@@ -148,7 +152,7 @@ Applies to original code; third-party materials and separately licensed content 
       .container {
         background-color: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 16px;
         padding: 24px 16px;
         box-shadow: none;
         width: 100%;
@@ -161,7 +165,9 @@ Applies to original code; third-party materials and separately licensed content 
       h1 {
         margin-top: 0;
         margin-bottom: 8px;
-        font-size: 18px;
+        font-size: 28px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
         font-weight: 600;
         color: var(--text);
       }
@@ -173,7 +179,8 @@ Applies to original code; third-party materials and separately licensed content 
         margin-bottom: 24px;
       }
       .instruction {
-        font-size: 14px;
+        font-size: 17px;
+        line-height: 1.4;
         font-weight: 600;
         color: var(--text);
         margin-bottom: 8px;
@@ -186,9 +193,9 @@ Applies to original code; third-party materials and separately licensed content 
         border: 1px solid var(--border);
         background-color: var(--surface);
         color: var(--text);
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 8px 24px;
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 600;
         font-family: inherit;
         letter-spacing: -0.4px;
@@ -199,7 +206,7 @@ Applies to original code; third-party materials and separately licensed content 
           border-color 0.2s;
       }
       .btn:hover {
-        background-color: var(--surface-2);
+        background-color: var(--surface-muted);
       }
       .btn-primary {
         background-color: var(--accent);
@@ -212,13 +219,15 @@ Applies to original code; third-party materials and separately licensed content 
       }
       .btn-primary:disabled,
       .btn:disabled {
-        opacity: 0.55;
+        background-color: var(--surface-muted);
+        border-color: var(--border);
+        color: var(--muted);
         cursor: default;
         pointer-events: none;
       }
       .btn-cta {
         width: 100%;
-        font-size: 16px;
+        font-size: 17px;
         padding: 16px 24px;
         min-height: 56px;
       }
@@ -246,9 +255,9 @@ Applies to original code; third-party materials and separately licensed content 
       /* 写真の表示・編集領域。aspect-ratio は画像に合わせて JS が指定する。 */
       .stage {
         position: relative;
-        background-color: var(--surface-2);
+        background-color: var(--surface-muted);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 12px;
         overflow: hidden;
         display: flex;
         align-items: center;
@@ -287,8 +296,8 @@ Applies to original code; third-party materials and separately licensed content 
       /* 写真に重ならなくなった分、指で押しやすい大きさにする。 */
       .nudge-host .scanic-nudges button {
         width: 44px;
-        height: 40px;
-        font-size: 18px;
+        height: 44px;
+        font-size: 17px;
       }
 
       .stage canvas,
@@ -331,7 +340,7 @@ Applies to original code; third-party materials and separately licensed content 
       .edge-handle--bottom {
         left: 50%;
         width: 72px;
-        height: 28px;
+        height: 44px;
         transform: translateX(-50%);
         cursor: ns-resize;
       }
@@ -352,7 +361,7 @@ Applies to original code; third-party materials and separately licensed content 
       .edge-handle--left,
       .edge-handle--right {
         top: 50%;
-        width: 28px;
+        width: 44px;
         height: 72px;
         transform: translateY(-50%);
         cursor: ew-resize;
@@ -410,7 +419,7 @@ Applies to original code; third-party materials and separately licensed content 
       .note-warn {
         background-color: var(--accent-soft);
         border: 1px solid var(--accent-line);
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 12px;
         color: var(--text);
       }
@@ -456,7 +465,7 @@ Applies to original code; third-party materials and separately licensed content 
         min-height: 44px;
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
       }
       /* display:flex にすると既定の三角が消え、押せると分からなくなる。 */
       .more > summary::-webkit-details-marker {
@@ -479,17 +488,17 @@ Applies to original code; third-party materials and separately licensed content 
         display: block;
         font-size: 13px;
         font-weight: 600;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
       .aspect-select {
         width: 100%;
         min-height: 44px;
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 12px;
         background-color: var(--surface);
         color: var(--text);
         font-family: inherit;
-        font-size: 14px;
+        font-size: 17px;
         padding: 8px 12px;
         box-sizing: border-box;
       }
@@ -504,9 +513,11 @@ Applies to original code; third-party materials and separately licensed content 
         flex: 1 1 auto;
         min-height: 44px;
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 12px;
+        background-color: var(--surface);
+        color: var(--text);
         font-family: inherit;
-        font-size: 14px;
+        font-size: 17px;
         padding: 8px 12px;
         box-sizing: border-box;
         text-align: center;
@@ -517,7 +528,7 @@ Applies to original code; third-party materials and separately licensed content 
       .aspect-hint {
         font-size: 13px;
         color: var(--text-sub);
-        margin: 6px 0 0;
+        margin: 4px 0 0;
       }
 
       /* 保存形式の選択 */
@@ -530,11 +541,11 @@ Applies to original code; third-party materials and separately licensed content 
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 8px;
         min-height: 44px;
         background-color: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 8px;
         font-size: 13px;
         cursor: pointer;
@@ -545,8 +556,8 @@ Applies to original code; third-party materials and separately licensed content 
       }
       .formats label:has(input:checked) {
         border-color: var(--accent);
-        background-color: var(--accent-soft);
-        font-weight: 600;
+        background-color: var(--surface-muted);
+        font-weight: 700;
       }
 
       /* プライバシー表示 */
@@ -558,16 +569,16 @@ Applies to original code; third-party materials and separately licensed content 
         padding: 12px;
         background-color: var(--bg);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 12px;
         font-size: 13px;
         color: var(--text-sub);
         text-align: left;
       }
       .privacy svg {
         flex: none;
-        width: 14px;
-        height: 14px;
-        margin-top: 2px;
+        width: 16px;
+        height: 16px;
+        margin-top: 4px;
         color: var(--accent);
       }
 
@@ -597,14 +608,18 @@ Applies to original code; third-party materials and separately licensed content 
 
       /* Footer */
       footer {
-        margin-top: 32px;
+        margin-top: 24px;
         font-size: 13px;
         color: var(--text-sub);
         text-align: center;
         word-break: normal;
       }
       footer a {
-        color: var(--text-sub);
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 4px;
+        color: var(--muted);
       }
       footer a:hover {
         color: var(--accent-ink);
@@ -615,23 +630,23 @@ Applies to original code; third-party materials and separately licensed content 
       }
       /* ===== 共通デザイン（DESIGN.md）: 個別の outline: none より後ろでフォーカス枠を必ず出す ===== */
       :is(a, button, input, select, textarea, summary, label, [tabindex]):focus-visible {
-        outline: 3px solid var(--focus);
+        outline: 2px solid var(--focus);
         outline-offset: 2px;
       }
 
 /* ===== edi-tool 共通: 上部バーと見出し（edi-tool/.github DESIGN.md 2026-11-06「4. 部品」） ===== */
 .et-bar { align-self: stretch; box-sizing: border-box; margin: var(--et-bar-margin, 0 0 16px); padding: var(--et-bar-padding, 0); background: var(--surface, #fff); border-bottom: 1px solid var(--border); }
-.et-bar-inner { box-sizing: border-box; max-width: var(--et-bar-max, 1200px); margin: 0 auto; padding: 6px 8px; min-height: 56px; display: flex; align-items: center; gap: 2px; font-size: 0.9375rem; line-height: 1.4; text-align: left; letter-spacing: normal; }
+.et-bar-inner { box-sizing: border-box; max-width: var(--et-bar-max, 1200px); margin: 0 auto; padding: 8px 16px; min-height: 56px; display: flex; align-items: center; gap: 4px; font-size: 15px; line-height: 1.4; text-align: left; letter-spacing: normal; }
 .et-home { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 8px; color: var(--text); font-weight: 800; text-decoration: none; transition: background-color 120ms cubic-bezier(.2, .8, .2, 1); }
-.et-home:hover { background: var(--surface-2, #f0f0f3); color: var(--text); text-decoration: none; }
+.et-home:hover { background: var(--surface-muted); color: var(--text); text-decoration: none; }
 .et-mark { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--accent); }
-.et-sep { flex: none; width: 16px; height: 16px; color: var(--text-sub); }
-.et-current { min-width: 0; padding: 0 8px; font-weight: 700; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.et-sep { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.et-current { min-width: 0; padding: 0 8px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
 @media print { .et-bar { display: none; } }
 :root { --et-bar-max: 560px; --et-bar-margin: calc(-16px - env(safe-area-inset-top, 0px)) calc(-16px - env(safe-area-inset-right, 0px)) 16px calc(-16px - env(safe-area-inset-left, 0px)); }
 .container { border-radius: 16px; }
-.container > h1 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; text-align: left; margin-bottom: 4px; }
-.container > .subtitle { font-size: 0.9375rem; text-align: left; }
+.container > h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; text-align: left; margin-bottom: 4px; }
+.container > .subtitle { font-size: 15px; line-height: 1.5; text-align: left; }
 :root { --et-bar-padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
 /* ===== edi-tool 共通: 線のアイコン（DESIGN.md「5. アイコン」。記号の文字の代わりに使う） ===== */
 .et-i, [data-icon]:not([data-icon=""])::before { content: ""; display: inline-block; flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background-color: currentColor; -webkit-mask: var(--et-i) center / contain no-repeat; mask: var(--et-i) center / contain no-repeat; }
@@ -652,36 +667,42 @@ footer a[href="https://edi-tool.github.io/"] { display: inline-flex; align-items
 .et-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* edi-tool 共通: ツールの説明（検索で見つけてもらうための本文。閉じた開閉パネルに入れる） */
-.et-about { width: min(40rem, calc(100% - 2rem)); margin: 2.5rem auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; color: var(--text); font-size: 0.9375rem; line-height: 1.8; text-align: left; }
-.et-about > summary { list-style: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 16px; cursor: pointer; font-weight: 700; color: var(--text-sub); }
+.et-about { width: min(640px, calc(100% - 32px)); margin: 24px auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; color: var(--text); font-size: 15px; line-height: 1.5; text-align: left; }
+.et-about > summary { list-style: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px; border-radius: 16px; cursor: pointer; font-weight: 700; color: var(--muted); }
 .et-about > summary::-webkit-details-marker { display: none; }
 .et-about > summary:hover { color: var(--text); }
 .et-about > summary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .et-about > summary .et-i { flex: none; transition: transform 200ms ease; }
 .et-about[open] > summary .et-i { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .et-about > summary .et-i { transition: none; } }
-.et-about-body { padding: 0 1rem 1rem; }
-.et-about h2 { font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 1.25rem 0 0.25rem; color: var(--text); }
-.et-about-body > h2:first-child { margin-top: 0.25rem; }
-.et-about p, .et-about ol, .et-about dl { margin: 0.25rem 0 0.75rem; color: var(--text-sub); }
+.et-about-body { padding: 0 16px 16px; }
+.et-about h2 { font-size: 17px; font-weight: 700; line-height: 1.4; margin: 24px 0 4px; color: var(--text); }
+.et-about-body > h2:first-child { margin-top: 4px; }
+.et-about p, .et-about ol, .et-about dl { margin: 4px 0 12px; color: var(--muted); }
 .et-about ol { list-style: decimal; padding-left: 1.5em; }
-.et-about li { margin: 0.125rem 0; }
-.et-about dt { font-weight: 700; margin-top: 0.75rem; color: var(--text); }
-.et-about dd { margin: 0.125rem 0 0; }
+.et-about li { margin: 4px 0; }
+.et-about dt { font-weight: 700; margin-top: 12px; color: var(--text); }
+.et-about dd { margin: 4px 0 0; }
 
         .skip-link {
           position: fixed;
           z-index: 1000;
-          inset-block-start: .75rem;
-          inset-inline-start: .75rem;
-          padding: .65rem .9rem;
-          border-radius: .5rem;
+          inset-block-start: 12px;
+          inset-inline-start: 12px;
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 8px 16px;
+          border-radius: 8px;
+          font-size: 15px;
           background: var(--surface, var(--panel-bg, Canvas));
           color: var(--accent-ink, var(--accent-text, LinkText));
         }
         .skip-link:not(:focus) { clip-path: inset(50%); }
-        .skip-link:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 2px; }
+        .skip-link:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 2px; }
         @media print { .skip-link { display: none; } }
+      ::placeholder { color: var(--muted); opacity: 1; }
+      input[type="radio"], input[type="checkbox"] { accent-color: var(--accent-dark); }
     </style>
     <script type="application/ld+json">
       {
